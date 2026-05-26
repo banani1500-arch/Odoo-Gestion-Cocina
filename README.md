@@ -11,7 +11,6 @@ Módulo personalizado de Odoo 16 para la gestión de personal y horarios de coci
 ## Funcionalidades
 - Gestión de personal de cocina
 - Control de horarios
-- (añade más si las hay)
 
 ## Cómo ejecutarlo
 1. Tener Docker instalado
