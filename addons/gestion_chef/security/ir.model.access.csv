@@ -1,0 +1,9 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_chef_dashboard,Chef Dashboard user,model_chef_dashboard,base.group_user,1,1,1,1
+access_chef_inventario_user,Chef Inventario user,model_chef_inventario,base.group_user,1,1,1,1
+access_chef_personal_user,Chef Personal user,model_chef_personal,base.group_user,1,1,1,1
+access_chef_recetas_user,Chef Recetas user,model_chef_recetas,base.group_user,1,1,1,1
+access_chef_presupuesto_user,Chef Presupuesto user,model_chef_presupuesto,base.group_user,1,1,1,1
+
+
+

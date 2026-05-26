@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Formulario Presupuesto -->
+    <record id="view_chef_presupuesto_form" model="ir.ui.view">
+        <field name="name">chef.presupuesto.form</field>
+        <field name="model">chef.presupuesto</field>
+        <field name="arch" type="xml">
+            <form string="Presupuesto">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Árbol / lista Presupuesto -->
+    <record id="view_chef_presupuesto_tree" model="ir.ui.view">
+        <field name="name">chef.presupuesto.tree</field>
+        <field name="model">chef.presupuesto</field>
+        <field name="arch" type="xml">
+            <tree string="Presupuesto">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

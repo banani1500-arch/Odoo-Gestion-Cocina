@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <data>
+        <!-- ACCIÓN DEL DASHBOARD -->
+        <record id="action_chef_dashboard_window" model="ir.actions.act_window">
+            <field name="name">Dashboard Chef</field>
+            <field name="res_model">chef.dashboard</field>
+            <field name="view_mode">kanban</field>
+            <field name="target">current</field>
+        </record>
+
+        <!-- MENÚ DEL DASHBOARD -->
+        <!-- Menú raíz -->
+        <menuitem id="menu_chef_root" name="ChefGestión"/> <!--duplicado-->
+        <menuitem id="menu_chef_dashboard"
+                name="Dashboard"
+                sequence="1"
+                parent="menu_chef_root"
+                action="action_chef_dashboard_window"/>
+
+        <!-- VISTA KANBAN DEL DASHBOARD -->
+        <record id="view_chef_dashboard_kanban" model="ir.ui.view">
+            <field name="name">chef.dashboard.kanban</field>
+            <field name="model">chef.dashboard</field>
+            <field name="arch" type="xml">
+                <kanban class="o_kanban_dashboard" create="true" quick_create="true" edit="false">
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="d-flex flex-nowrap gap-3 overflow-auto p-2">
+
+                                <!-- Inventario -->
+                                <a type="action" name="%(action_chef_inventario)d" class="text-decoration-none">
+                                    <div class="card text-white p-3 text-center" style="background:#81C784; width:140px; border-radius:10px;">
+                                        <i class="fa fa-archive fa-2x mb-1"/>
+                                        <h5>Inventario</h5>
+                                        <p t-esc="record.inventario_count"/>
+                                    </div>
+                                </a>
+
+                                <!-- Personal -->
+                                <a type="action" name="%(action_chef_personal)d" class="text-decoration-none">
+                                    <div class="card text-white p-3 text-center" style="background:#64B5F6; width:140px; border-radius:10px;">
+                                        <i class="fa fa-users fa-2x mb-1"/>
+                                        <h5>Personal</h5>
+                                        <p t-esc="record.personal_count"/>
+                                    </div>
+                                </a>
+
+                                <!-- Recetas -->
+                                <a type="action" name="%(action_chef_recetas)d" class="text-decoration-none">
+                                    <div class="card text-white p-3 text-center" style="background:#FFB74D; width:140px; border-radius:10px;">
+                                        <i class="fa fa-cutlery fa-2x mb-1"/>
+                                        <h5>Recetas</h5>
+                                        <p t-esc="record.recetas_count"/>
+                                    </div>
+                                </a>
+
+                                <!-- Presupuesto -->
+                                <a type="action" name="%(action_chef_presupuesto)d" class="text-decoration-none">
+                                    <div class="card text-white p-3 text-center" style="background:#BA68C8; width:140px; border-radius:10px;">
+                                        <i class="fa fa-eur fa-2x mb-1"/>
+                                        <h5>Presupuesto</h5>
+                                        <p t-esc="record.presupuesto_count"/>
+                                    </div>
+                                </a>
+
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ACCIONES PARA CADA MODELO (ENLAZAN CON LAS VISTAS EXISTENTES) -->
+        <record id="action_chef_inventario" model="ir.actions.act_window">
+            <field name="name">Inventario</field>
+            <field name="res_model">chef.inventario</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <record id="action_chef_personal" model="ir.actions.act_window">
+            <field name="name">Personal</field>
+            <field name="res_model">chef.personal</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <record id="action_chef_recetas" model="ir.actions.act_window">
+            <field name="name">Recetas</field>
+            <field name="res_model">chef.recetas</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+
+        <record id="action_chef_presupuesto" model="ir.actions.act_window">
+            <field name="name">Presupuesto</field>
+            <field name="res_model">chef.presupuesto</field>
+            <field name="view_mode">tree,form</field>
+            <field name="target">current</field>
+        </record>
+    </data>
+</odoo>

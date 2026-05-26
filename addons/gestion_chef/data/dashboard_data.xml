@@ -1,0 +1,8 @@
+<odoo>
+    
+    <record id="chef_dashboard_main" model="chef.dashboard">
+        <field name="name">Dashboard Chef</field>
+    </record>
+</odoo>
+
+

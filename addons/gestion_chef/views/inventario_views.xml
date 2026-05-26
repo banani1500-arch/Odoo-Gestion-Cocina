@@ -1,0 +1,105 @@
+<odoo>
+    <!-- Formulario de Inventario -->
+    <record id="view_chef_inventario_form" model="ir.ui.view">
+        <field name="name">chef.inventario.form</field>
+        <field name="model">chef.inventario</field>
+        <field name="arch" type="xml">
+            <form string="Inventario">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="quantity"/>
+                        <field name="unity"/>
+                        <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                        <field name="total_cost" readonly="1" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                        <field name="fecha_entrada"/>
+                        <field name="fecha_salida"/>
+                        <field name="caducidad"/>
+                        <field name="tipo_producto"/>
+                        <field name="ubic"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Vista Lista (Tree) -->
+    <record id="view_chef_inventario_tree" model="ir.ui.view">
+    <field name="name">chef.inventario.tree</field>
+    <field name="model">chef.inventario</field>
+    <field name="arch" type="xml">
+        <tree string="Inventario">
+            <field name="name"/>
+            <field name="quantity"/>
+            <field name="unity"/>
+            <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            <field name="total_cost" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+            <field name="fecha_entrada"/>
+            <field name="fecha_salida"/>
+            <field name="caducidad"/>
+            <field name="tipo_producto"/>
+            <field name="ubic"/>
+            <button name="action_delete_product"
+                    string="Eliminar"
+                    type="object"
+                    icon="fa-trash"
+                    class="oe_highlight"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Wizard Formulario -->
+    <record id="view_chef_inventario_wizard_form" model="ir.ui.view">
+        <field name="name">chef.inventario.wizard.form</field>
+        <field name="model">chef.inventario.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Añadir Producto">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="quantity"/>
+                        <field name="unity"/>
+                        <field name="price_unit" widget="monetary" options="{'currency_field': 'currency_id'}"/>
+                        <field name="fecha_entrada"/>
+                        <field name="fecha_salida"/>
+                        <field name="caducidad"/>
+                        <field name="tipo_producto"/>
+                        <field name="ubic"/>
+                    </group>
+                    <footer>
+                        <button string="Añadir" type="object" name="action_add_product" class="btn-primary"/>
+                        <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                    </footer>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Acción del Wizard -->
+    <record id="action_chef_inventario_wizard" model="ir.actions.act_window">
+        <field name="name">Añadir Producto</field>
+        <field name="res_model">chef.inventario.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_chef_inventario_wizard_form"/>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Acción de Inventario -->
+    <record id="action_chef_inventario_tree" model="ir.actions.act_window">
+        <field name="name">Inventario</field>
+        <field name="res_model">chef.inventario</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="view_chef_inventario_tree"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Añade tu primer producto usando el wizard "Añadir Producto".
+            </p>
+        </field>
+    </record>
+
+
+
+    <!-- Menú -->
+    <menuitem id="menu_chef_root" name="Chef"/>
+    <menuitem id="menu_chef_inventario" name="Inventario" sequence="10" parent="menu_chef_root" action="action_chef_inventario_tree"/>
+</odoo>

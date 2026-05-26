@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!-- Formulario Recetas -->
+    <record id="view_chef_recetas_form" model="ir.ui.view">
+        <field name="name">chef.recetas.form</field>
+        <field name="model">chef.recetas</field>
+        <field name="arch" type="xml">
+            <form string="Recetas">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Árbol / lista Recetas -->
+    <record id="view_chef_recetas_tree" model="ir.ui.view">
+        <field name="name">chef.recetas.tree</field>
+        <field name="model">chef.recetas</field>
+        <field name="arch" type="xml">
+            <tree string="Recetas">
+                <field name="name"/>
+            </tree>
+        </field>
+    </record>
+</odoo>
